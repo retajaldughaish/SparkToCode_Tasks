@@ -19,13 +19,22 @@ namespace EFCorePart1
 
                 // Case 2 Update BankAccount
 
-                BankAccount account = context.BankAccounts.FirstOrDefault(a => a.HolderName == "Retaj");
+                //BankAccount account = context.BankAccounts.FirstOrDefault(a => a.HolderName == "Retaj");
 
-                if (account != null)
+                //if (account != null)
+                //{
+                //    account.Balance += 100;
+                //    context.SaveChanges();
+                //}
+
+                // Case 3 Select All BankAccounts
+
+                List<BankAccount> all = context.BankAccounts.ToList(); 
+                foreach (BankAccount a in all)
                 {
-                    account.Balance += 100;
-                    context.SaveChanges();
+                    Console.WriteLine($"{a.AccountId}: {a.HolderName} - {a.Balance}");
                 }
+                    
             }
         }
     }
