@@ -167,7 +167,7 @@ namespace EFCoreProject.Migrations
                     b.HasOne("EFCoreProject.Models.Employee", "Employee")
                         .WithOne("ManagedDepart")
                         .HasForeignKey("EFCoreProject.Models.Department", "EmployeeId")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Employee");
@@ -178,7 +178,7 @@ namespace EFCoreProject.Migrations
                     b.HasOne("EFCoreProject.Models.Employee", "emp")
                         .WithOne("Dependent")
                         .HasForeignKey("EFCoreProject.Models.Dependent", "EmployeeId")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("emp");
@@ -189,7 +189,7 @@ namespace EFCoreProject.Migrations
                     b.HasOne("EFCoreProject.Models.Department", "Dept")
                         .WithMany()
                         .HasForeignKey("DepartmentId")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Dept");
@@ -200,13 +200,12 @@ namespace EFCoreProject.Migrations
                     b.HasOne("EFCoreProject.Models.Department", "D")
                         .WithMany("employees")
                         .HasForeignKey("DepartmentId")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("EFCoreProject.Models.Employee", "supervisor")
                         .WithMany("supervisee")
-                        .HasForeignKey("SupervisorID")
-                        .OnDelete(DeleteBehavior.NoAction);
+                        .HasForeignKey("SupervisorID");
 
                     b.Navigation("D");
 
@@ -218,13 +217,13 @@ namespace EFCoreProject.Migrations
                     b.HasOne("EFCoreProject.Models.Employee", "emp")
                         .WithMany("empProjs")
                         .HasForeignKey("EmployeeId")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("EFCoreProject.Models.Project", "proj")
                         .WithMany("empProjs")
                         .HasForeignKey("ProjectID")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("emp");
