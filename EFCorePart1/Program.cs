@@ -1,10 +1,21 @@
-﻿namespace EFCorePart1
+﻿using EFCorePart1.Models;
+
+namespace EFCorePart1
 {
     public class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            using (var context = new AppDbContext())
+            {
+                // Case 1 Add BankAccount
+                context.BankAccounts.Add(new BankAccount
+                {
+                    HolderName = "Retaj",
+                    Balance = 500
+                });
+                context.SaveChanges();
+            }
         }
     }
 }
