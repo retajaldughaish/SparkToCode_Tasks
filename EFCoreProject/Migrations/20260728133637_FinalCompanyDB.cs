@@ -55,7 +55,8 @@ namespace EFCoreProject.Migrations
                         name: "FK_deptLocations_departments_DepartmentId",
                         column: x => x.DepartmentId,
                         principalTable: "departments",
-                        principalColumn: "DepartmentId");
+                        principalColumn: "DepartmentId",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -78,7 +79,8 @@ namespace EFCoreProject.Migrations
                         name: "FK_employees_departments_DepartmentId",
                         column: x => x.DepartmentId,
                         principalTable: "departments",
-                        principalColumn: "DepartmentId");
+                        principalColumn: "DepartmentId",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_employees_employees_SupervisorID",
                         column: x => x.SupervisorID,
@@ -102,7 +104,8 @@ namespace EFCoreProject.Migrations
                         name: "FK_dependents_employees_EmployeeId",
                         column: x => x.EmployeeId,
                         principalTable: "employees",
-                        principalColumn: "EmployeeID");
+                        principalColumn: "EmployeeID",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -120,12 +123,14 @@ namespace EFCoreProject.Migrations
                         name: "FK_empProjs_employees_EmployeeId",
                         column: x => x.EmployeeId,
                         principalTable: "employees",
-                        principalColumn: "EmployeeID");
+                        principalColumn: "EmployeeID",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_empProjs_projects_ProjectID",
                         column: x => x.ProjectID,
                         principalTable: "projects",
-                        principalColumn: "ProjectID");
+                        principalColumn: "ProjectID",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
@@ -160,7 +165,9 @@ namespace EFCoreProject.Migrations
                 table: "departments",
                 column: "EmployeeId",
                 principalTable: "employees",
-                principalColumn: "EmployeeID");
+                principalColumn: "EmployeeID",
+                onDelete: ReferentialAction.NoAction,
+                onUpdate: ReferentialAction.NoAction);
         }
 
         /// <inheritdoc />
