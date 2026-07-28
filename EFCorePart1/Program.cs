@@ -9,12 +9,23 @@ namespace EFCorePart1
             using (var context = new AppDbContext())
             {
                 // Case 1 Add BankAccount
-                context.BankAccounts.Add(new BankAccount
+
+                //context.BankAccounts.Add(new BankAccount
+                //{
+                //    HolderName = "Retaj",
+                //    Balance = 500
+                //});
+                //context.SaveChanges();
+
+                // Case 2 Update BankAccount
+
+                BankAccount account = context.BankAccounts.FirstOrDefault(a => a.HolderName == "Retaj");
+
+                if (account != null)
                 {
-                    HolderName = "Retaj",
-                    Balance = 500
-                });
-                context.SaveChanges();
+                    account.Balance += 100;
+                    context.SaveChanges();
+                }
             }
         }
     }
