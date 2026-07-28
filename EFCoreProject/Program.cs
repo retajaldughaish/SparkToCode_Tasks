@@ -62,7 +62,7 @@ namespace EFCoreProject
             Console.Write("Enter Employee ID to Update: ");
             int Id = int.Parse(Console.ReadLine());
 
-            Employee employee = context.employees.FirstOrDefault(e => e.EmployeeId == Id);
+            Employee employee = context.employees.FirstOrDefault(e => e.EmployeeID == Id);
             if (employee == null)
             {
                 Console.WriteLine("Employee not Found.");
