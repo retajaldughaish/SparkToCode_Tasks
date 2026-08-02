@@ -524,7 +524,43 @@ namespace ECommerceApp
 
         static void ViewMyOrders()
         {
-            // TODO: Implement later
+            Console.WriteLine("\n===== My Orders =====");
+
+            if (loggedInUserId == 0)
+            {
+                Console.WriteLine("You must log in to view your orders.");
+                return;
+            }
+
+            try
+            {
+                var orders = context.Orders
+                    .Where(o => o.UserId == loggedInUserId)
+                    .OrderByDescending(o => o.OrderDate)
+                    .ToList();
+
+                if (orders.Count == 0)
+                {
+                    Console.WriteLine("You have not placed any orders yet.");
+                    return;
+                }
+
+                foreach (var order in orders)
+                {
+                    Console.WriteLine(
+                        $"Order ID: {order.OrderId}");
+
+                    Console.WriteLine(
+                        $"Order Date: {order.OrderDate}");
+
+                    Console.WriteLine("------------------------------");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(
+                    "An error occurred while retrieving your orders.");
+            }
         }
 
         static void ViewOrderDetails()
