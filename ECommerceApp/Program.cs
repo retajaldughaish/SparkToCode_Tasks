@@ -565,7 +565,89 @@ namespace ECommerceApp
 
         static void ViewOrderDetails()
         {
-            // TODO: Implement later
+            Console.WriteLine("\n===== View Order Details =====");
+
+            if (loggedInUserId == 0)
+            {
+                Console.WriteLine("You must log in to view order details.");
+                return;
+            }
+
+            Console.Write("Enter order ID: ");
+            string orderIdInput = Console.ReadLine()?.Trim();
+
+            if (!int.TryParse(orderIdInput, out int orderId))
+            {
+                Console.WriteLine("Please enter a valid order ID.");
+                return;
+            }
+
+            if (orderId <= 0)
+            {
+                Console.WriteLine("Order ID must be greater than zero.");
+                return;
+            }
+
+            try
+            {
+                Order order = context.Orders
+                    .Include(o => o.OrderProducts)
+                        .ThenInclude(op => op.Product)
+                    .FirstOrDefault(o => o.OrderId == orderId);
+
+                if (order == null)
+                {
+                    Console.WriteLine("The entered order does not exist.");
+                    return;
+                }
+
+                if (order.UserId != loggedInUserId)
+                {
+                    Console.WriteLine("You are not allowed to view this order.");
+                    return;
+                }
+
+                if (order.OrderProducts.Count == 0)
+                {
+                    Console.WriteLine("This order does not contain any products.");
+                    return;
+                }
+
+                Console.WriteLine($"\nOrder ID: {order.OrderId}");
+                Console.WriteLine($"Order Date: {order.OrderDate}");
+                Console.WriteLine("\nProducts:");
+
+                decimal totalAmount = 0;
+
+                foreach (var orderProduct in order.OrderProducts)
+                {
+                    decimal subtotal =
+                        orderProduct.Product.Price * orderProduct.Quantity;
+
+                    totalAmount += subtotal;
+
+                    Console.WriteLine(
+                        $"Product: {orderProduct.Product.ProductName}");
+
+                    Console.WriteLine(
+                        $"Price: {orderProduct.Product.Price}");
+
+                    Console.WriteLine(
+                        $"Quantity: {orderProduct.Quantity}");
+
+                    Console.WriteLine(
+                        $"Subtotal: {subtotal}");
+
+                    Console.WriteLine("------------------------------");
+                }
+
+                Console.WriteLine($"Total Amount: {totalAmount}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(
+                    "An error occurred while retrieving the order details.");
+            }
         }
 
         static void AddReview()
