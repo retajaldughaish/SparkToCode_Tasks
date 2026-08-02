@@ -830,7 +830,17 @@ namespace ECommerceApp
 
         static void Logout()
         {
-            // TODO: Implement later
+            Console.WriteLine("\n===== Logout =====");
+
+            if (loggedInUserId == 0)
+            {
+                Console.WriteLine("No user is currently logged in.");
+                return;
+            }
+
+            loggedInUserId = 0;
+
+            Console.WriteLine("You have been logged out successfully.");
         }
     }
 }
