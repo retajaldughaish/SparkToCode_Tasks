@@ -7,8 +7,11 @@
     <File Path="DatabaseTasks/Company Database Mapping.jpg" />
     <File Path="DatabaseTasks/Company Database.jpg" />
     <File Path="DatabaseTasks/CompanyDB.sql" />
+    <File Path="DatabaseTasks/E-Commerce ER Diagram.drawio.png" />
+    <File Path="DatabaseTasks/E-Commerce Mapping.drawio.png" />
   </Folder>
   <Project Path="BankingSystemApp/BankingSystemApp.csproj" Id="78f2a5f3-428c-428d-8f4a-8f661940d29a" />
+  <Project Path="ECommerceApp/ECommerceApp.csproj" Id="86296def-bd95-498b-a3dc-1633c58dd299" />
   <Project Path="EFCorePart1/EFCorePart1.csproj" Id="d6954336-2c4d-4d36-918a-b00193269718" />
   <Project Path="EFCoreProject/EFCoreProject.csproj" Id="8621d386-2b57-44fd-8ed3-491ee4ae8cf8" />
   <Project Path="HotelManagementSystem/HotelManagementSystem.csproj" Id="2cca829c-77e0-432f-8cf0-9056fe60689c" />
