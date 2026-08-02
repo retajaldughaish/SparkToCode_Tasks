@@ -173,12 +173,9 @@ namespace ECommerceApp
                 Console.WriteLine(
                     $"User registered successfully. Your User ID is {newUser.UserId}.");
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                Console.WriteLine(
-                    "An error occurred while registering the user.");
-
-                Console.WriteLine(ex.Message);
+                Console.WriteLine("An error occurred while registering the user.");
             }
         }
 
@@ -271,7 +268,7 @@ namespace ECommerceApp
                 Console.WriteLine(
                     $"Category added successfully. Category ID: {newCategory.CategoryId}");
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 Console.WriteLine("An error occurred while adding the category.");
             }
@@ -335,8 +332,7 @@ namespace ECommerceApp
 
             if (productExists)
             {
-                Console.WriteLine(
-                    "This product already exists in the selected category.");
+                Console.WriteLine("This product already exists in the selected category.");
                 return;
             }
 
@@ -357,7 +353,7 @@ namespace ECommerceApp
                 Console.WriteLine(
                     $"Product added successfully. Product ID: {newProduct.ProductId}");
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 Console.WriteLine("An error occurred while adding the product.");
             }
@@ -392,10 +388,9 @@ namespace ECommerceApp
                     Console.WriteLine("------------------------------");
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                Console.WriteLine(
-                    "An error occurred while retrieving the products.");
+                Console.WriteLine("An error occurred while retrieving the products.");
             }
         }
 
@@ -515,10 +510,9 @@ namespace ECommerceApp
                 Console.WriteLine(
                     $"Order placed successfully. Order ID: {newOrder.OrderId}");
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                Console.WriteLine(
-                    "An error occurred while placing the order.");
+                Console.WriteLine("An error occurred while placing the order.");
             }
         }
 
@@ -556,10 +550,9 @@ namespace ECommerceApp
                     Console.WriteLine("------------------------------");
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                Console.WriteLine(
-                    "An error occurred while retrieving your orders.");
+                Console.WriteLine("An error occurred while retrieving your orders.");
             }
         }
 
@@ -643,10 +636,9 @@ namespace ECommerceApp
 
                 Console.WriteLine($"Total Amount: {totalAmount}");
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                Console.WriteLine(
-                    "An error occurred while retrieving the order details.");
+                Console.WriteLine("An error occurred while retrieving the order details.");
             }
         }
 
@@ -738,7 +730,7 @@ namespace ECommerceApp
 
                 Console.WriteLine("Review added successfully.");
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 Console.WriteLine("An error occurred while adding the review.");
             }
@@ -822,7 +814,7 @@ namespace ECommerceApp
                         "This product has no reviews yet.");
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 Console.WriteLine("An error occurred while retrieving the reviews.");
             }
