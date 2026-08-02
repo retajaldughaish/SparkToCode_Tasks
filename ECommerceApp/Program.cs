@@ -278,7 +278,88 @@ namespace ECommerceApp
 
         static void AddProduct()
         {
-            // TODO: Implement later
+            Console.WriteLine("\n===== Add New Product =====");
+
+            Console.Write("Enter product name: ");
+            string productName = Console.ReadLine()?.Trim();
+
+            if (string.IsNullOrWhiteSpace(productName))
+            {
+                Console.WriteLine("Product name cannot be empty.");
+                return;
+            }
+
+            Console.Write("Enter product price: ");
+            string priceInput = Console.ReadLine()?.Trim();
+
+            if (!decimal.TryParse(priceInput, out decimal price))
+            {
+                Console.WriteLine("Please enter a valid price.");
+                return;
+            }
+
+            if (price <= 0)
+            {
+                Console.WriteLine("Product price must be greater than zero.");
+                return;
+            }
+
+            Console.Write("Enter category ID: ");
+            string categoryIdInput = Console.ReadLine()?.Trim();
+
+            if (!int.TryParse(categoryIdInput, out int categoryId))
+            {
+                Console.WriteLine("Please enter a valid category ID.");
+                return;
+            }
+
+            if (categoryId <= 0)
+            {
+                Console.WriteLine("Category ID must be greater than zero.");
+                return;
+            }
+
+            Category category = context.Categories
+                    .FirstOrDefault(c => c.CategoryId == categoryId);
+
+            if (category == null)
+            {
+                Console.WriteLine("The entered category does not exist.");
+                return;
+            }
+
+            bool productExists = context.Products
+                .Any(p => p.ProductName.ToLower() == productName.ToLower()
+                && p.CategoryId == categoryId);
+
+            if (productExists)
+            {
+                Console.WriteLine(
+                    "This product already exists in the selected category.");
+                return;
+            }
+
+
+            Product newProduct = new Product
+            {
+                ProductName = productName,
+                Price = price,
+                CategoryId = categoryId
+            };
+
+
+            try
+            {
+                context.Products.Add(newProduct);
+                context.SaveChanges();
+
+                Console.WriteLine(
+                    $"Product added successfully. Product ID: {newProduct.ProductId}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("An error occurred while adding the product.");
+            }
         }
 
         static void ViewAllProducts()
