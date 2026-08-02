@@ -1,4 +1,6 @@
-﻿namespace ECommerceApp
+﻿using ECommerceApp.Models;
+
+namespace ECommerceApp
 {
     public class Program
     {
@@ -106,7 +108,77 @@
 
         static void RegisterUser()
         {
-            // TODO: Implement later
+            Console.WriteLine("\n===== Register New User =====");
+
+            Console.Write("Enter username: ");
+            string userName = Console.ReadLine()?.Trim();
+
+            if (string.IsNullOrWhiteSpace(userName))
+            {
+                Console.WriteLine("Username cannot be empty.");
+                return;
+            }
+
+
+            Console.Write("Enter email: ");
+            string email = Console.ReadLine()?.Trim();
+
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                Console.WriteLine("Email cannot be empty.");
+                return;
+            }
+
+            if (!email.Contains("@") || !email.Contains("."))
+            {
+                Console.WriteLine("Please enter a valid email address.");
+                return;
+            }
+
+
+            bool emailExists = context.Users
+                .Any(u => u.Email.ToLower() == email.ToLower());
+
+            if (emailExists)
+            {
+                Console.WriteLine("This email is already registered.");
+                return;
+            }
+
+
+            Console.Write("Enter password: ");
+            string password = Console.ReadLine()?.Trim();
+
+            if (string.IsNullOrWhiteSpace(password))
+            {
+                Console.WriteLine("Password cannot be empty.");
+                return;
+            }
+
+
+            User newUser = new User
+            {
+                UserName = userName,
+                Email = email,
+                Password = password
+            };
+
+
+            try
+            {
+                context.Users.Add(newUser);
+                context.SaveChanges();
+
+                Console.WriteLine(
+                    $"User registered successfully. Your User ID is {newUser.UserId}.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(
+                    "An error occurred while registering the user.");
+
+                Console.WriteLine(ex.Message);
+            }
         }
 
         static void Login()
