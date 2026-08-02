@@ -237,7 +237,43 @@ namespace ECommerceApp
 
         static void AddCategory()
         {
-            // TODO: Implement later
+            Console.WriteLine("\n===== Add New Category =====");
+
+            Console.Write("Enter category name: ");
+            string categoryName = Console.ReadLine()?.Trim();
+
+            if (string.IsNullOrWhiteSpace(categoryName))
+            {
+                Console.WriteLine("Category name cannot be empty.");
+                return;
+            }
+
+            bool categoryExists = context.Categories
+                .Any(c => c.CategoryName.ToLower() == categoryName.ToLower());
+
+            if (categoryExists)
+            {
+                Console.WriteLine("This category already exists.");
+                return;
+            }
+
+            Category newCategory = new Category
+            {
+                CategoryName = categoryName
+            };
+
+            try
+            {
+                context.Categories.Add(newCategory);
+                context.SaveChanges();
+
+                Console.WriteLine(
+                    $"Category added successfully. Category ID: {newCategory.CategoryId}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("An error occurred while adding the category.");
+            }
         }
 
         static void AddProduct()
