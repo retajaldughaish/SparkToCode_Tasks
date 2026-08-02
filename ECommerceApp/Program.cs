@@ -652,7 +652,97 @@ namespace ECommerceApp
 
         static void AddReview()
         {
-            // TODO: Implement later
+            Console.WriteLine("\n===== Add a Review for an Order =====");
+
+            if (loggedInUserId == 0)
+            {
+                Console.WriteLine("You must log in before adding a review.");
+                return;
+            }
+
+            Console.Write("Enter order ID: ");
+            string orderIdInput = Console.ReadLine()?.Trim();
+
+            if (!int.TryParse(orderIdInput, out int orderId))
+            {
+                Console.WriteLine("Please enter a valid order ID.");
+                return;
+            }
+
+            if (orderId <= 0)
+            {
+                Console.WriteLine("Order ID must be greater than zero.");
+                return;
+            }
+
+            try
+            {
+                Order order = context.Orders
+                    .FirstOrDefault(o => o.OrderId == orderId);
+
+                if (order == null)
+                {
+                    Console.WriteLine("The entered order does not exist.");
+                    return;
+                }
+
+                if (order.UserId != loggedInUserId)
+                {
+                    Console.WriteLine("You can only review your own orders.");
+                    return;
+                }
+
+                bool reviewExists = context.Reviews
+                    .Any(r => r.OrderId == orderId);
+
+                if (reviewExists)
+                {
+                    Console.WriteLine(
+                        "A review has already been added for this order.");
+                    return;
+                }
+
+                Console.Write("Enter rating (1-5): ");
+                string ratingInput = Console.ReadLine()?.Trim();
+
+                if (!int.TryParse(ratingInput, out int rating))
+                {
+                    Console.WriteLine("Please enter a valid rating.");
+                    return;
+                }
+
+                if (rating < 1 || rating > 5)
+                {
+                    Console.WriteLine("Rating must be between 1 and 5.");
+                    return;
+                }
+
+                Console.Write("Enter your comment: ");
+                string comment = Console.ReadLine()?.Trim();
+
+                if (string.IsNullOrWhiteSpace(comment))
+                {
+                    Console.WriteLine("Comment cannot be empty.");
+                    return;
+                }
+
+                Review newReview = new Review
+                {
+                    Rating = rating,
+                    Comment = comment,
+                    OrderId = orderId
+                };
+
+                context.Reviews.Add(newReview);
+                context.SaveChanges();
+
+                Console.WriteLine("Review added successfully.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(
+                    "An error occurred while adding the review.");
+            }
         }
 
         static void ViewReviewsForProduct()
