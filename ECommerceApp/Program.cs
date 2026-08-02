@@ -740,14 +740,92 @@ namespace ECommerceApp
             }
             catch (Exception ex)
             {
-                Console.WriteLine(
-                    "An error occurred while adding the review.");
+                Console.WriteLine("An error occurred while adding the review.");
             }
         }
 
         static void ViewReviewsForProduct()
         {
-            // TODO: Implement later
+            Console.WriteLine("\n===== View All Reviews for a Product =====");
+
+            Console.Write("Enter product ID: ");
+            string productIdInput = Console.ReadLine()?.Trim();
+
+            if (!int.TryParse(productIdInput, out int productId))
+            {
+                Console.WriteLine("Please enter a valid product ID.");
+                return;
+            }
+
+            if (productId <= 0)
+            {
+                Console.WriteLine("Product ID must be greater than zero.");
+                return;
+            }
+
+            try
+            {
+                Product product = context.Products
+                    .FirstOrDefault(p => p.ProductId == productId);
+
+                if (product == null)
+                {
+                    Console.WriteLine("The entered product does not exist.");
+                    return;
+                }
+
+                var orderProducts = context.OrderProducts
+                    .Where(op => op.ProductId == productId)
+                    .Include(op => op.Order)
+                        .ThenInclude(o => o.Review)
+                    .ToList();
+
+                if (orderProducts.Count == 0)
+                {
+                    Console.WriteLine(
+                        "This product has not been included in any orders.");
+
+                    return;
+                }
+
+                Console.WriteLine(
+                    $"\nProduct: {product.ProductName}");
+
+                Console.WriteLine("\nReviews:");
+
+                bool reviewFound = false;
+
+                foreach (var orderProduct in orderProducts)
+                {
+                    Review review = orderProduct.Order.Review;
+
+                    if (review != null)
+                    {
+                        reviewFound = true;
+
+                        Console.WriteLine(
+                            $"Order ID: {orderProduct.OrderId}");
+
+                        Console.WriteLine(
+                            $"Rating: {review.Rating}/5");
+
+                        Console.WriteLine(
+                            $"Comment: {review.Comment}");
+
+                        Console.WriteLine("------------------------------");
+                    }
+                }
+
+                if (!reviewFound)
+                {
+                    Console.WriteLine(
+                        "This product has no reviews yet.");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("An error occurred while retrieving the reviews.");
+            }
         }
 
         static void Logout()
