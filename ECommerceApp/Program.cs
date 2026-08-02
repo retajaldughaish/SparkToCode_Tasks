@@ -183,7 +183,56 @@ namespace ECommerceApp
 
         static void Login()
         {
-            // TODO: Implement later
+            Console.WriteLine("\n===== Login =====");
+
+            if (loggedInUserId != 0)
+            {
+                Console.WriteLine("A user is already logged in.");
+                return;
+            }
+
+            Console.Write("Enter email: ");
+            string email = Console.ReadLine()?.Trim();
+
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                Console.WriteLine("Email cannot be empty.");
+                return;
+            }
+
+            if (!email.Contains("@") || !email.Contains("."))
+            {
+                Console.WriteLine("Please enter a valid email address.");
+                return;
+            }
+
+            Console.Write("Enter password: ");
+            string password = Console.ReadLine()?.Trim();
+
+            if (string.IsNullOrWhiteSpace(password))
+            {
+                Console.WriteLine("Password cannot be empty.");
+                return;
+            }
+
+            User user = context.Users
+                .FirstOrDefault(u => u.Email.ToLower() == email.ToLower());
+
+            if (user == null)
+            {
+                Console.WriteLine("No user was found with this email.");
+                return;
+            }
+
+            if (user.Password != password)
+            {
+                Console.WriteLine("Incorrect password.");
+                return;
+            }
+
+            loggedInUserId = user.UserId;
+
+            Console.WriteLine($"Login successful. Welcome, {user.UserName}!");
         }
 
         static void AddCategory()
