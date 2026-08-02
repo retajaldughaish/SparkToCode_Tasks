@@ -401,7 +401,125 @@ namespace ECommerceApp
 
         static void PlaceOrder()
         {
-            // TODO: Implement later
+            Console.WriteLine("\n===== Place an Order =====");
+
+            if (loggedInUserId == 0)
+            {
+                Console.WriteLine("You must log in before placing an order.");
+                return;
+            }
+
+            bool productsExist = context.Products.Any();
+
+            if (!productsExist)
+            {
+                Console.WriteLine("No products are available to order.");
+                return;
+            }
+
+            Order newOrder = new Order
+            {
+                OrderDate = DateTime.Now,
+                UserId = loggedInUserId
+            };
+
+            context.Orders.Add(newOrder);
+
+            bool productAdded = false;
+
+            while (true)
+            {
+                Console.Write("Enter product ID (or 0 to finish): ");
+                string productIdInput = Console.ReadLine()?.Trim();
+
+                if (!int.TryParse(productIdInput, out int productId))
+                {
+                    Console.WriteLine("Please enter a valid product ID.");
+                    continue;
+                }
+
+                if (productId == 0)
+                {
+                    break;
+                }
+
+                if (productId < 0)
+                {
+                    Console.WriteLine("Product ID must be greater than zero.");
+                    continue;
+                }
+
+                Product product = context.Products
+                    .FirstOrDefault(p => p.ProductId == productId);
+
+                if (product == null)
+                {
+                    Console.WriteLine("The entered product does not exist.");
+                    continue;
+                }
+
+                bool productAlreadyAdded = newOrder.OrderProducts
+                    .Any(op => op.ProductId == productId);
+
+                if (productAlreadyAdded)
+                {
+                    Console.WriteLine(
+                        "This product has already been added to the order.");
+                    continue;
+                }
+
+                Console.Write("Enter quantity: ");
+                string quantityInput = Console.ReadLine()?.Trim();
+
+                if (!int.TryParse(quantityInput, out int quantity))
+                {
+                    Console.WriteLine("Please enter a valid quantity.");
+                    continue;
+                }
+
+                if (quantity <= 0)
+                {
+                    Console.WriteLine(
+                        "Quantity must be greater than zero.");
+                    continue;
+                }
+
+                OrderProduct orderProduct = new OrderProduct
+                {
+                    ProductId = productId,
+                    Quantity = quantity
+                };
+
+                newOrder.OrderProducts.Add(orderProduct);
+
+                productAdded = true;
+
+                Console.WriteLine(
+                    $"{product.ProductName} was added to the order.");
+            }
+
+            if (!productAdded)
+            { 
+                context.Orders.Remove(newOrder);
+
+                Console.WriteLine(
+                    "Order was cancelled because no products were added.");
+
+                return;
+            }
+
+            try
+            {
+                context.SaveChanges();
+
+                Console.WriteLine(
+                    $"Order placed successfully. Order ID: {newOrder.OrderId}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(
+                    "An error occurred while placing the order.");
+            }
         }
 
         static void ViewMyOrders()
