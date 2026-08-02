@@ -1,4 +1,5 @@
 ﻿using ECommerceApp.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace ECommerceApp
 {
@@ -364,7 +365,38 @@ namespace ECommerceApp
 
         static void ViewAllProducts()
         {
-            // TODO: Implement later
+            Console.WriteLine("\n===== All Products =====");
+
+            try
+            {
+                var products = context.Products
+                    .Include(p => p.Category)
+                    .ToList();
+
+                if (products.Count == 0)
+                {
+                    Console.WriteLine("No products are available.");
+                    return;
+                }
+
+                foreach (var product in products)
+                {
+                    Console.WriteLine(
+                        $"Product ID: {product.ProductId}");
+                    Console.WriteLine(
+                        $"Product Name: {product.ProductName}");
+                    Console.WriteLine(
+                        $"Price: {product.Price}");
+                    Console.WriteLine(
+                        $"Category: {product.Category.CategoryName}");
+                    Console.WriteLine("------------------------------");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(
+                    "An error occurred while retrieving the products.");
+            }
         }
 
         static void PlaceOrder()
