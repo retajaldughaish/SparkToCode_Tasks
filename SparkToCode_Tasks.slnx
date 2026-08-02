@@ -8,6 +8,7 @@
     <File Path="DatabaseTasks/Company Database.jpg" />
     <File Path="DatabaseTasks/CompanyDB.sql" />
     <File Path="DatabaseTasks/E-Commerce ER Diagram.drawio.png" />
+    <File Path="DatabaseTasks/E-Commerce Mapping.drawio.png" />
   </Folder>
   <Project Path="BankingSystemApp/BankingSystemApp.csproj" Id="78f2a5f3-428c-428d-8f4a-8f661940d29a" />
   <Project Path="EFCorePart1/EFCorePart1.csproj" Id="d6954336-2c4d-4d36-918a-b00193269718" />
