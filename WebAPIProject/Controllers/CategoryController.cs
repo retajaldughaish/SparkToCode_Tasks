@@ -3,9 +3,9 @@ using WebAPIProject.Models;
 
 namespace WebAPIProject.Controllers
 {
-    [ApiController]
-    [Route("Category")]
-    public class CategoryController : ControllerBase
+    //[ApiController]
+    //[Route("Category")]
+    public class CategoryController  //: ControllerBase
     {
         private ProjectContext context;
 

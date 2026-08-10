@@ -16,83 +16,95 @@ namespace WebAPIProject.Controllers
 
 
         [HttpPost("AddProduct")]
-        public void AddProduct(Product p)
+        public IActionResult AddProduct(Product p)
         {
             context.products.Add(p);
             context.SaveChanges();
+            return Ok(p.ProductId);
         }
 
 
         [HttpDelete("RemoveProduct")]
-        public void RemoveProduct(int id)
+        public IActionResult RemoveProduct(int id)
         {
             Product p = context.products.FirstOrDefault(p => p.ProductId == id);
             if (p == null)
             {
+                return NotFound("Product not found");
             }
             else
             {
                 context.products.Remove(p);
                 context.SaveChanges();
+                return Ok("Product removed successfully");
             }
         }
 
 
         [HttpPatch("UpdateProductPrice")]
-        public void UpdateProductPrice(int id, double newPrice)
+        public IActionResult UpdateProductPrice(int id, double newPrice)
         {
             Product p = context.products.FirstOrDefault(p => p.ProductId == id);
             
             p.ProductPrice = newPrice;
 
             context.SaveChanges();
+
+            return Ok();
         }
 
 
         [HttpPatch("UpdateProductName")]
-        public void UpdateProductName(int id, string newName)
+        public IActionResult UpdateProductName(int id, string newName)
         {
             Product p = context.products.FirstOrDefault(p => p.ProductId == id);
 
             p.ProductName = newName;
+
             context.SaveChanges();
+
+            return Ok();
         }
 
 
         [HttpPut("UpdateProduct")]
-        public void UpdateProduct(int id, Product newProduct)
+        public IActionResult UpdateProduct(int id, Product newProduct)
         {
             Product p = context.products.FirstOrDefault(p => p.ProductId == id);
             
             p.ProductName = newProduct.ProductName;
+
             p.ProductDescription = newProduct.ProductDescription;
+            
             p.ProductPrice = newProduct.ProductPrice;
             
             context.SaveChanges();
+
+            return Ok();
         }
 
 
         [HttpGet("GetProduct")]
-        public Product GetProduct(int id) 
+        public IActionResult GetProduct(int id) 
         {
             Product p = context.products.FirstOrDefault(p => p.ProductId == id);
-            return p;
+            return Ok(p);
         }
 
 
         [HttpGet("GetAllProducts")]
-        public List<Product> GetAllProducts()
+        public IActionResult GetAllProducts()
         {
             List<Product> products = context.products.ToList();
-            return products;
+            return Ok(products);
         }
 
 
         [HttpGet("GetByName")]
-        public List<Product> GetByName(string name)
+        public IActionResult GetByName(string name)
         {
             List<Product> products = context.products.Where(p => p.ProductName.Contains(name)).ToList();
-            return products;
+            return Ok(products);
         }
     }
 }

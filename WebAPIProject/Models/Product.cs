@@ -9,14 +9,20 @@ namespace WebAPIProject.Models
         [Key]
         [JsonIgnore]
         public int ProductId { get; set; }
+
+        [Required]
         public string ProductName { get; set; }
+
+        [Required]
         public string ProductDescription { get; set; }
+
+        [Required]
         public double ProductPrice { get; set; }
 
         [ForeignKey("_category")]
         public int CategoryId { get; set; }
         
         [JsonIgnore]
-        public Category _category { get; set; }
+        public Category? _category { get; set; }
     }
 }

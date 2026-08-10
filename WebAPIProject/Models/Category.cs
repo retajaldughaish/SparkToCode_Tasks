@@ -8,10 +8,14 @@ namespace WebAPIProject.Models
         [Key]
         [JsonIgnore]
         public int CategoryId { get; set; }
+
+        [Required]
         public string CategoryName { get; set; }
+
+        [Required]
         public string CategoryDescription { get; set; }
 
         [JsonIgnore]
-        public List<Product> Products { get; set; } 
+        public List<Product>? Products { get; set; } 
     }
 }
