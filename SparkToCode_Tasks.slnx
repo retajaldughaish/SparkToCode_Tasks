@@ -21,4 +21,5 @@
   <Project Path="Task4Solution/Task4Solution.csproj" Id="f96ad867-73be-49da-9480-b344260bcf9b" />
   <Project Path="Task5Solution/Task5Solution.csproj" Id="ec6cba77-7a75-431f-afff-8ce07d7b5cbb" />
   <Project Path="Task6Solution/Task6Solution.csproj" Id="f0e58902-0e33-479d-904a-460d9064a4e6" />
+  <Project Path="WebAPIProject/WebAPIProject.csproj" Id="7ec721ac-c768-44d8-b054-b17c9f6a9403" />
 </Solution>
